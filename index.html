@@ -258,12 +258,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2>Talks</h2>
       <p class="sub">Talks I have given so far.</p>
       <ul class="recent">
-        <li><span class="when">Nov 2026</span><div class="tl"><a class="t" href="#talks">Non-Trivial Cosmology from Fractal Spacetime, Memory Effects, and Modified Gravity</a><span class="venue">CosmoGravitas II · In person</span></div></li>
+        <li><span class="when">17 Nov 2026</span><div class="tl"><a class="t" href="#talks">Non-Trivial Cosmology from Fractal Spacetime, Memory Effects, and Modified Gravity</a><span class="venue">CosmoGravitas II · In person</span></div></li>
         <li><span class="when">1 Oct 2026</span><div class="tl"><a class="t" href="#talks">Non-Commutativity in Geodesic Congruences</a><span class="venue">Quantum Topology Seminar · Online</span></div></li>
         <li><span class="when">24 Aug 2026</span><div class="tl"><a class="t" href="#talks">Non-Markovian Memory-Induced Effects in Quantum Cosmology</a><span class="venue">Vanderbilt University · In person</span></div></li>
         <li><span class="when">7 Jul 2026</span><div class="tl"><a class="t" href="#talks">Memory-Induced Effects in Quantum Cosmology</a><span class="venue">Bled Workshop on BSM Physics · Online</span></div></li>
       </ul>
-      <a class="more" href="#talks">Slides for all talks →</a>
+      <a class="more" href="#talks">All talks →</a>
     </section>
 
     <section class="block">
@@ -412,13 +412,11 @@ const ccc = [
 const talks = [
  {
   "kind": "conf",
-  "date": "Nov 2026",
-  "iso": "2026-11",
+  "date": "17 Nov 2026",
+  "iso": "2026-11-17",
   "venue": "CosmoGravitas II",
   "mode": "In person",
   "title": "Non-Trivial Cosmology from Fractal Spacetime, Memory Effects, and Modified Gravity",
-  "slides": "Shah_CosmoGravitas-II_2026-11.pdf",
-  "pages": 16,
   "works": [
    {
     "title": "Inflation and Primordial Perturbations in Fractal Cosmology",
@@ -442,8 +440,6 @@ const talks = [
   "mode": "Online",
   "title": "Memory-Induced Effects in Quantum Cosmology",
   "with": "Paulo Moniz, Oem Trivedi, Meet J. Vyas",
-  "slides": "Shah_Bled-Workshop_2026-07-07.pdf",
-  "pages": 14,
   "arxiv": "2606.13716"
  },
  {
@@ -454,8 +450,6 @@ const talks = [
   "mode": "Online",
   "title": "Non-Commutativity in Geodesic Congruences",
   "with": "Louis H. Kauffman",
-  "slides": "Shah_Quantum-Topology-Seminar_2026-10-01.pdf",
-  "pages": 37,
   "arxiv": "2610.15105"
  },
  {
@@ -466,8 +460,6 @@ const talks = [
   "mode": "In person",
   "title": "Non-Markovian Memory-Induced Effects in Quantum Cosmology",
   "with": "Paulo Moniz, Oem Trivedi, Meet J. Vyas",
-  "slides": "Shah_Vanderbilt_2026-08-24.pdf",
-  "pages": 39,
   "arxiv": "2606.13716"
  }
 ];
@@ -529,11 +521,6 @@ const talkCard = t => `
       ${t.works ? `<p class="authors">A culmination of three of my works:</p>
       <ol class="talk-works">${t.works.map(w=>`<li><a href="https://arxiv.org/abs/${w.arxiv}" target="_blank" rel="noopener">${esc(w.title)}</a></li>`).join("")}</ol>`
         : `<p class="authors">On work with ${esc(t.with)}</p>`}
-      <div class="actions">
-        <a class="btn primary" href="${t.slides}" target="_blank" rel="noopener" data-pdf="${t.slides}" data-title="${esc(t.title)}">${icon.pdf}Slides</a>
-        ${t.arxiv ? `<a class="btn" href="https://arxiv.org/abs/${t.arxiv}" target="_blank" rel="noopener">${icon.ext}Paper</a>` : ""}
-        <span class="cites">${t.pages} slides</span>
-      </div>
     </li>`;
 document.getElementById("talks-conf").innerHTML = talks.filter(t=>t.kind==="conf").map(talkCard).join("");
 document.getElementById("talks-sem").innerHTML = talks.filter(t=>t.kind==="sem").map(talkCard).join("");
